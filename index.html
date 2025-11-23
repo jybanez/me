@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Jonathan Anthony V. Ybanez | Digital Business Architect</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Portfolio of Jonathan Anthony V. Ybanez – Digital Business Architect & tech-for-good founder working on AI, offline-first systems, agritech, and field operations tooling."
+  />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0c1220;
+      --card: #111827;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.08);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border-soft: rgba(148, 163, 184, 0.35);
+      --radius-lg: 18px;
+      --radius-xl: 26px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.8);
+      --shadow-subtle: 0 12px 30px rgba(15, 23, 42, 0.4);
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 50%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+
+    @media (min-width: 1024px) {
+      main {
+        padding: 40px 16px 80px;
+      }
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.07);
+      border: 1px solid rgba(45, 212, 191, 0.5);
+      color: #a5f3fc;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
+    }
+
+    /* HERO */
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr);
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+
+    @media (min-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        align-items: center;
+        gap: 36px;
+      }
+    }
+
+    .hero-text {
+      padding: 20px 22px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(
+          135deg,
+          rgba(30, 64, 175, 0.25),
+          rgba(17, 24, 39, 0.85)
+        );
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-text::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(
+        circle at top left,
+        rgba(59, 130, 246, 0.24),
+        transparent 55%
+      );
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .hero-text-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      margin-bottom: 12px;
+    }
+
+    .hero-heading {
+      font-size: 26px;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-heading {
+        font-size: 32px;
+      }
+    }
+
+    .hero-heading span {
+      color: #60a5fa;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 18px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.85);
+      color: #cbd5f5;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.12s ease,
+        box-shadow 0.18s ease, border-color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white;
+      box-shadow: 0 16px 35px rgba(37, 99, 235, 0.55);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(37, 99, 235, 0.7);
+    }
+
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+      border-color: rgba(148, 163, 184, 0.6);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 1);
+      border-color: #60a5fa;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.7);
+    }
+
+    .btn-icon {
+      font-size: 16px;
+    }
+
+    /* HERO SIDEBAR (PHOTO + QUICK INFO) */
+
+    .hero-side {
+      border-radius: var(--radius-xl);
+      background: radial-gradient(
+          circle at top,
+          rgba(56, 189, 248, 0.16),
+          transparent 55%
+        ),
+        radial-gradient(circle at bottom, rgba(59, 130, 246, 0.16), #020617);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 18px 18px 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-photo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .hero-photo {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 2px solid rgba(148, 163, 184, 0.7);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.8);
+      object-fit: cover;
+      background: #020617;
+    }
+
+    .hero-meta {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .hero-meta strong {
+      color: var(--text);
+    }
+
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      font-size: 11px;
+      margin-top: 10px;
+    }
+
+    .meta-pill {
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      text-align: center;
+      color: #cbd5f5;
+      white-space: nowrap;
+    }
+
+    /* SECTION WRAPPER */
+
+    .section {
+      margin-bottom: 28px;
+      padding: 18px 18px 16px;
+      border-radius: var(--radius-lg);
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9ca3ff;
+    }
+
+    .section-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* GRID LAYOUTS */
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 800px) {
+      .grid-2 {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      border-radius: 16px;
+      padding: 12px 12px 10px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .card + .card {
+      margin-top: 8px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #e5e7ff;
+    }
+
+    .card-label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .card-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .card-list {
+      list-style: none;
+      font-size: 12px;
+      color: #e5e7eb;
+    }
+
+    .card-list li {
+      position: relative;
+      padding-left: 14px;
+      margin-bottom: 3px;
+    }
+
+    .card-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #60a5fa;
+    }
+
+    /* TAG ROW */
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .tag {
+      font-size: 10px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: #cbd5f5;
+    }
+
+    /* CONTACT */
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .contact-row a {
+      color: #93c5fd;
+    }
+
+    /* FOOTER */
+
+    footer {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px 36px;
+      font-size: 11px;
+      color: #6b7280;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    footer a {
+      color: #9ca3ff;
+    }
+
+    @media (max-width: 600px) {
+      .hero-text,
+      .hero-side,
+      .section {
+        padding: 14px 14px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <div class="hero-text-inner">
+          <div class="hero-eyebrow">
+            <span class="pill">
+              <span class="pill-dot"></span>
+              Digital Business Architect • Cebu
+            </span>
+          </div>
+          <h1 class="hero-heading">
+            Jonathan Anthony V. <span>Ybanez</span>
+          </h1>
+          <p class="hero-subtitle">
+            I design and build real-world systems for emerging markets — combining
+            <strong>AI</strong>, <strong>offline-first tech</strong>, and
+            <strong>field-ready tools</strong> for agriculture, logistics, and community development.
+          </p>
+          <div class="hero-tags">
+            <span class="hero-tag">Tech-for-Good Founder</span>
+            <span class="hero-tag">AI & Workflow Automation</span>
+            <span class="hero-tag">Agritech & Supply Chains</span>
+            <span class="hero-tag">Field Operations & Mobile</span>
+          </div>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span class="btn-icon">▸</span>
+              View projects & ventures
+            </a>
+            <a href="#speaking" class="btn btn-ghost">
+              <span class="btn-icon">🎤</span>
+              Invite me to speak
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-side">
+        <div class="hero-photo-wrap">
+          <!-- Replace src with your actual image path -->
+          <img
+            src="headshot.png"
+            alt="Portrait of Jonathan Anthony V. Ybanez"
+            class="hero-photo"
+          />
+        </div>
+        <div class="hero-meta">
+          <div><strong>Cebu City, Philippines</strong></div>
+          <div>Digital Business Architect • Tech-for-Good • Founder</div>
+          <div class="hero-meta-grid">
+            <span class="meta-pill">ARKA Inc. Co-Founder</span>
+            <span class="meta-pill">Wizaya Tech Lead</span>
+            <span class="meta-pill">Tech Project Hive</span>
+            <span class="meta-pill">AI & Offline-First</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT & VENTURES -->
+    <section class="section" id="about">
+      <div class="section-header">
+        <h2 class="section-title">About & Ventures</h2>
+        <p class="section-sub">Where I spend most of my time and energy.</p>
+      </div>
+      <div class="grid-2">
+        <div>
+          <p style="font-size: 13px; color: #e5e7eb; margin-bottom: 10px;">
+            I work at the intersection of <strong>systems design, AI, and
+            field operations</strong>. My focus is on making technology actually
+            usable in the places where connectivity is unreliable, data is messy,
+            and people are busy doing real work — farmers, frontliners, and
+            field teams.
+          </p>
+          <p style="font-size: 13px; color: var(--muted);">
+            Over the last decade, I’ve helped SMEs, cooperatives, government units,
+            and enterprises digitise processes, automate workflows, and deploy
+            tools that stick — not just look good in a pitch deck.
+          </p>
+        </div>
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">ARKA Inc.</span>
+              <span class="card-label">Co-Founder • Agritech & Community</span>
+            </div>
+            <p class="card-meta">Regenerative agriculture, farmer empowerment, and transparent food supply chains.</p>
+            <ul class="card-list">
+              <li>Co-designing systems that connect farmers, cooperatives, logistics, and markets.</li>
+              <li>Working with government agencies, LGUs, and partners to scale real-world impact.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Wizaya Business Technologies</span>
+              <span class="card-label">Tech Lead • Field Ops</span>
+            </div>
+            <p class="card-meta">Mobile productivity and operational tooling for field teams.</p>
+            <ul class="card-list">
+              <li>Designing offline-capable, GPS/photo-verified field reporting workflows.</li>
+              <li>Embedding AI for summaries, anomaly detection, and decision support.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Tech Project Hive</span>
+              <span class="card-label">Managing Partner</span>
+            </div>
+            <p class="card-meta">Web-based systems and digital operations for SMEs and enterprises.</p>
+            <ul class="card-list">
+              <li>Delivering custom operational platforms, dashboards, and workflow tools.</li>
+              <li>Integrating legacy systems with modern APIs, email pipelines, and automation.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPEAKING -->
+    <section class="section" id="speaking">
+      <div class="section-header">
+        <h2 class="section-title">Speaking & Topics</h2>
+        <p class="section-sub">For DevFest, tech events, and community sessions.</p>
+      </div>
+      <div class="grid-2">
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">
+                AI at the Edge: Real Systems for Real People
+              </span>
+            </div>
+            <p class="card-meta">
+              How AI, offline-first systems, and practical digital tools can
+              support farmers, field teams, and communities in the Philippines.
+            </p>
+            <ul class="card-list">
+              <li>Designing for low-connectivity and noisy data.</li>
+              <li>Using AI to augment, not replace, frontline work.</li>
+              <li>Bridging prototypes and long-term operations.</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <p style="font-size: 13px; color: var(--muted); margin-bottom: 8px;">
+            I enjoy sharing lessons from building systems in
+            <strong>non-ideal conditions</strong>: brownouts, spotty mobile
+            data, manual records, and highly local realities. My sessions are
+            less about abstract theory and more about concrete patterns,
+            architectures, and decisions that worked — or didn’t.
+          </p>
+          <div class="tag-row">
+            <span class="tag">AI in Operations</span>
+            <span class="tag">Offline-First Architecture</span>
+            <span class="tag">Agritech & Supply Chains</span>
+            <span class="tag">Field Apps & Mobile</span>
+            <span class="tag">Tech for Good</span>
+          </div>
+          <div class="contact-row" style="margin-top: 10px;">
+            <span>Speaking invitations: </span>
+            <a href="mailto:j.ybanez@gmail.com?subject=Speaking%20Invitation">
+              j.ybanez@gmail.com
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS / CASE STUDIES -->
+    <section class="section" id="projects">
+      <div class="section-header">
+        <h2 class="section-title">Selected Work</h2>
+        <p class="section-sub">A snapshot of systems and experiments.</p>
+      </div>
+      <div class="grid-2">
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">AI-Assisted Field Reporting</span>
+              <span class="card-label">Internal Tooling</span>
+            </div>
+            <p class="card-meta">
+              AI powered summaries and anomaly detection over daily field reports and photo logs.
+            </p>
+            <ul class="card-list">
+              <li>Summarises hundreds of entries into actionable insight for managers.</li>
+              <li>Flags inconsistencies and missing data in real time.</li>
+              <li>Designed to work with imperfect, human-entered data.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Email Piping & Workflow Automation</span>
+              <span class="card-label">Legacy & Modern Stacks</span>
+            </div>
+            <p class="card-meta">
+              Robust backend processes to turn inbound email into structured events.
+            </p>
+            <ul class="card-list">
+              <li>HTML parsing, attachment extraction, and structured storage.</li>
+              <li>Cron-driven clean-up, logs, and error recovery.</li>
+              <li>Supports integration with CRMs and reporting tools.</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Offline-First Field Ops Platform</span>
+              <span class="card-label">Mobile & Web</span>
+            </div>
+            <p class="card-meta">
+              A platform to capture time, location, photos, and activities from
+              field agents with or without stable connectivity.
+            </p>
+            <ul class="card-list">
+              <li>Offline-first sync architecture tuned for provincial deployments.</li>
+              <li>GPS and photo-verification of visits and activities.</li>
+              <li>Configurable reports for different programs and clients.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Digital Operations for SMEs</span>
+              <span class="card-label">Consulting & Systems Design</span>
+            </div>
+            <p class="card-meta">
+              Long-term engagements with SMEs and enterprises to modernise operations.
+            </p>
+            <ul class="card-list">
+              <li>Designed and deployed custom dashboards, CRMs, and workflow tools.</li>
+              <li>Helped teams transition from spreadsheets and paper to structured systems.</li>
+              <li>Coached leaders on realistic digital strategy and adoption.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS & CONTACT -->
+    <section class="section" id="skills">
+      <div class="section-header">
+        <h2 class="section-title">Skills & Focus</h2>
+        <p class="section-sub">What I bring into teams and projects.</p>
+      </div>
+      <div class="grid-2">
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Technical</span>
+            </div>
+            <ul class="card-list">
+              <li>PHP (legacy & modern), JavaScript, SQL, REST APIs.</li>
+              <li>Linux/Plesk hosting, cron automations, email pipelines.</li>
+              <li>Android ecosystem, offline-first mobile architecture.</li>
+              <li>ChatGPT and generative AI integration for ops & workflows.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Business & Architecture</span>
+            </div>
+            <ul class="card-list">
+              <li>Digital business architecture and systems thinking.</li>
+              <li>Process mapping, optimisation, and gradual digitisation.</li>
+              <li>Stakeholder alignment across leadership, IT, and on-ground teams.</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Domain</span>
+            </div>
+            <ul class="card-list">
+              <li>Agriculture and food supply chains.</li>
+              <li>Logistics, field operations, and monitoring.</li>
+              <li>Community development and program implementation.</li>
+              <li>SME digital transformation in emerging markets.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Contact</span>
+            </div>
+            <div class="contact-row">
+              <span>Email:</span>
+              <a href="mailto:j.ybanez@gmail.com">j.ybanez@gmail.com</a>
+            </div>
+            <div class="contact-row">
+              <span>LinkedIn:</span>
+              <a href="https://www.linkedin.com/in/jybanez/" target="_blank" rel="noreferrer">
+                linkedin.com/in/jybanez
+              </a>
+            </div>
+            <div class="contact-row">
+              <span>Location:</span>
+              <span>Cebu City, Philippines</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> Jonathan Anthony V. Ybanez</span>
+    <span>Built as a lightweight, static portfolio (HTML & CSS only).</span>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
